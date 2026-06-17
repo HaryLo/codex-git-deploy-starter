@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Git Deploy Starter</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #172033;
+        --muted: #5d697c;
+        --paper: #f8fafc;
+        --panel: #ffffff;
+        --line: #dbe3ee;
+        --accent: #16a085;
+        --accent-2: #f05d5e;
+        --accent-3: #f7b731;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+        line-height: 1.6;
+      }
+
+      main {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(320px, 460px);
+        gap: 48px;
+        align-items: center;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 56px 24px;
+      }
+
+      h1 {
+        margin: 0 0 18px;
+        font-size: clamp(38px, 6vw, 72px);
+        line-height: 1.05;
+        letter-spacing: 0;
+      }
+
+      p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 18px;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 0 16px;
+        color: var(--ink);
+        background: var(--panel);
+        text-decoration: none;
+        font-weight: 700;
+      }
+
+      .button.primary {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: white;
+      }
+
+      .terminal {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        overflow: hidden;
+        background: var(--panel);
+        box-shadow: 0 24px 60px rgba(23, 32, 51, 0.12);
+      }
+
+      .terminal-bar {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        height: 42px;
+        padding: 0 14px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+      }
+
+      .red {
+        background: var(--accent-2);
+      }
+
+      .yellow {
+        background: var(--accent-3);
+      }
+
+      .green {
+        background: var(--accent);
+      }
+
+      pre {
+        margin: 0;
+        padding: 22px;
+        overflow-x: auto;
+        color: #273247;
+        font: 15px/1.7 Consolas, "Cascadia Mono", monospace;
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 34px;
+      }
+
+      .step {
+        min-height: 96px;
+        border-top: 4px solid var(--accent);
+        background: rgba(255, 255, 255, 0.75);
+        padding: 12px;
+      }
+
+      .step strong {
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .step span {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      @media (max-width: 840px) {
+        main {
+          grid-template-columns: 1fr;
+          gap: 32px;
+          padding-top: 36px;
+        }
+
+        .steps {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 520px) {
+        .steps {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section aria-labelledby="title">
+        <h1 id="title">Git 到部署，一次跑通</h1>
+        <p>
+          这是一个最小 GitHub Pages 示例。你改文件、提交、推送，GitHub 会自动把网页发布到线上。
+        </p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/HaryLo" rel="noreferrer">GitHub 主页</a>
+          <a class="button" href="./README.md">查看 README</a>
+        </div>
+        <div class="steps" aria-label="Git workflow">
+          <div class="step"><strong>修改</strong><span>编辑项目文件</span></div>
+          <div class="step"><strong>暂存</strong><span>git add .</span></div>
+          <div class="step"><strong>提交</strong><span>git commit</span></div>
+          <div class="step"><strong>发布</strong><span>git push</span></div>
+        </div>
+      </section>
+
+      <aside class="terminal" aria-label="Git commands">
+        <div class="terminal-bar">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <pre><code>git status
+git add .
+git commit -m "Update site"
+git push
+
+# GitHub Pages 自动部署</code></pre>
+      </aside>
+    </main>
+  </body>
+</html>
